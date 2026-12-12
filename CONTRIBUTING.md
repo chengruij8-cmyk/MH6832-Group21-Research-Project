@@ -1,0 +1,2 @@
+# Collaboration
+Use your assigned branch: paper-review, financial-research, model-implementation or stress-testing. Pull main before working; commit small changes; open a PR to main for review. Avoid committing secrets, student IDs, private course materials, large checkpoints or unlicensed upstream code. Record upstream commit and license before reuse. Record seeds, dependencies and experiment configurations. Do not invent results. Use issues to report blockers and link PRs.
