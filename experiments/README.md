@@ -1,0 +1,2 @@
+# Part 4 — Stress testing (Yu)
+Coordinate with Jiang on scenarios and Wang on checkpoints. Freeze trained policies. Evaluate normal, high-volatility and negative-jump environments on matched independent paths. Confirm environment parameters and jump calibration before runs. Save raw episode outcomes and configuration metadata. Use consistent metrics. Plot return distributions and mean/CVaR comparisons. Target 10,000 evaluation episodes per model/scenario/seed if feasible. No results yet.
