@@ -1,0 +1,4 @@
+# Handoff to Wang and Yu
+Required CSV columns: model,train_seed,scenario,episode_id,discounted_reward. Optional: undiscounted_reward,turnover,max_abs_inventory,terminal_inventory,inventory_violation. One row per episode. Scenario names normal,high_volatility,jump. Model names qrdqn,qrcvar,qrsrm. Match episode IDs and paths across policies and scenarios within seed. Record config and upstream SHA separately.
+Acceptance: unique model/seed/scenario/episode keys; finite rewards; equal episode sets; no missing cells; no mixing smoke tests with final runs. Report actual seed count and episode count. Provide raw CSV and summary; do not round raw values.
+Interpretation: compare downside protection vs opportunity cost; examine stress changes, turnover and inventory if available. If mixed SRM fails to improve common score, report it and investigate plausible mechanisms without claiming unobserved causes.
