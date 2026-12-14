@@ -150,6 +150,37 @@ The original experiments in the paper did not report stress tests, such as price
 The author points out that the current QR-SRM is a value-based method suitable for discrete actions; since the mean-reversion experiment discretizes actions into 21 options, it cannot directly prove that the method is equally effective for continuous trading actions. The algorithm also relies on quantile representations, and the computational cost of action selection scales with the number of actions $A$ and the number of quantiles $N$. The paper specifies the complexity as $\mathcal{O}(AN^2)$.
 
 
+## Contribution 1: Introducing Static SRM into Distributional RL to Outperform Traditional CVaR
+This paper proposes a new algorithm, $\mathrm{QR\text{-}SRM}$, that can optimize a broader range of static spectral risk measures than $\mathrm{CVaR}$.
+
+In the past, static risk optimization in distributional RL has primarily focused on $\mathrm{CVaR}$. However, $\mathrm{CVaR}$ alone can only control the range of downside risk considered through a single parameter, $\alpha$.
+
+The authors extend the optimization objective to:
+
+$$\mathrm{SRM}_{\phi}(Z) = \int_0^1 F_Z^{-1}(u)\phi(u)\,\mathrm{d}u$$
+
+This allows for the expression of a wider range of risk preferences using different risk spectra, including:
+* $\mathrm{CVaR}$
+* Weighted sum of $\mathrm{CVaR}$s
+* Mean-$\mathrm{CVaR}$
+* Exponential risk measure
+* Dual power risk measure
+
+## Contribution 2: Proposal of the QR-SRM Algorithm and Its Theoretical Analysis
+The authors propose $\mathrm{QR\text{-}SRM}$ (Quantile Regression with Spectral Risk Measures).
+
+At its core is an alternating optimization framework:
+* **Outer optimization**: Updates the risk-related function $h$ using an exact solution to the return distribution.
+* **Inner optimization**: Optimizes the policy using quantile regression.
+
+Additionally, the authors conduct a convergence analysis:
+* They proved that, when $h$ is fixed, the inner optimization gradually converges to the corresponding optimal policy.
+* They proved that the lower bound of the outer objective is monotonically non-decreasing over iterations.
+
+## Contribution 3:Deriving Intermediate Risk Preferences to Enhance the Theoretical Explanatory Power of the Strategy
+The authors utilize the return distribution and the Coherent Risk Measure Decomposition Theorem in Distributional RL 
+to derive the corresponding intermediate risk measures for different decision steps.
+
 
 
 ## Fill-in template
