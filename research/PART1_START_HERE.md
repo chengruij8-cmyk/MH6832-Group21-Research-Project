@@ -1,4 +1,4 @@
-# Yin Ruijun — Part 1 starter
+# Yin — Part 1 starter
 Read paper sections 1–5, 6.2, Table 2, Appendix J.2/K. Source https://proceedings.mlr.press/v267/moghimi25a.html.
 1. Explain risk-neutral expected reward vs lower-tail CVaR vs SRM (normalized nonincreasing quantile weights).
 2. Explain static risk objective, augmented state (X,S,C), inner policy/distribution learning and outer auxiliary update. Verify theorem assumptions; do not claim global optimality for general SRM.
@@ -110,7 +110,7 @@ The paper utilizes the closed-form expression of $\mathrm{SRM}$ to derive $h_{\p
 
 $$h_{\phi, Z}(z) = \int_0^1 \left[ F_Z^{-1}(\alpha) + \frac{1}{\alpha}\bigl(z - F_Z^{-1}(\alpha)\bigr)^- \right] \mu(\mathrm{d}\alpha)$$
 
-where $(z - b)^- = 0$ when $z > b$ (written in prose as `z greater than b` to avoid raw comparison symbols), and $z - b$ otherwise; $\mu$ is the probability measure used in the paper to represent the $\mathrm{SRM}$. The algorithm then fixes the new $h_l$ and re-executes the inner-loop policy and return distribution optimization.
+where $(z - b)^- = 0$ when $z > b$, and $z - b$ otherwise; $\mu$ is the probability measure used in the paper to represent the $\mathrm{SRM}$. The algorithm then fixes the new $h_l$ and re-executes the inner-loop policy and return distribution optimization.
 
 
 ### Verification
