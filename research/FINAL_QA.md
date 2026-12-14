@@ -1,0 +1,9 @@
+# Part 2 acceptance audit — 14 Dec 2026
+- Five original modules independently copied from connector and verified byte-identical using git hash-object: risk_metrics d07717aa2a236c492688193123d144059791c2dd; analyze_results 7b73d3568112757143daa17f245fc5ddace56cc2; market_path_reference 6b57cb69953a42db57e7b5ba3726e8f4a83f6187; seed_summary d1660c457f5c1ba92527800c962aa4b289f2a19a; test_part2 68599aa4d6d1591933d8da342690fab3f5c71f96.
+- python -m unittest -v test_part2: 6/6 passed. Both standalone metrics and reference paths scripts passed. Synthetic 135 rows -> 27 -> 9 pipeline passed.
+- New audit_summary.py maps Yu's summary schema to existing aggregation code; actual 27-row ten-column projection from blob 8c06c4f199ea07ae9003ce56b1f7612e0af6a3fe tested, nine summaries reproduced. Missing/duplicate/count/score/tail/loss/NaN rejection passed. Projection is not the full source blob. This is summary-level validation only.
+- Commands from repository root: python research/test_part2.py; python research/audit_summary.py research/data/part4_summary_snapshot.csv audited_summary.csv.
+- Raw episode, freeze, matched-path and wrapper audit paths on stress-testing returned 404. Checkpoint binaries not independently loaded. Direct git clone fails DNS in local runtime. Full repository RL integration remains outstanding.
+- Two-sided compare: no overlapping changed filenames between financial-research and main at 28 ahead / 16 behind. Draft PR #11 retained, no merge performed. GitHub mergeability not re-established.
+- V5 PDF 4 pages and integrated draft PDF 3 pages (2 body + 1 references) rendered and visually checked. Actual oral rehearsal and team sign-off remain pending.
+- Historical drafts are retained for provenance; use part2_final_integration.tex and part2_stress_discussion.md as final research text, not stale pending-stress notes.
