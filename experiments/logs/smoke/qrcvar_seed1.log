@@ -1,0 +1,28 @@
+# Mode: smoke | Algorithm: qrcvar | Seed: 1 | Steps: 12000
+# Start: 2026-12-14T12:26:27
+# Working Directory: C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\upstream\QRSRM
+# Command: C:\Users\18048\.gemini\antigravity\scratch\qrsrm-group21\.venv\Scripts\python.exe train.py --algorithm qrcvar --env-id TradingEnv-v0 --total-timesteps 12000 --learning-rate 0.00025 --gamma 0.99 --n-quantiles 50 --buffer-size 10000 --batch-size 256 --start-e 1.0 --end-e 0.01 --exploration-fraction 0.5 --dir C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrcvar\seed1 --save-model --seeds 1 --no-cuda --alpha 0.2
+
+Training:   0%|          | 0/12000 [00:00<?, ?it/s]Training: 100%|██████████| 12000/12000 [00:20<00:00, 574.73it/s]
+model saved to C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrcvar\seed1/TradingEnv-v0__qrcvar__1__1797222400__50__0.2/qrcvar.cleanrl_model
+============================================================
+QR-SRM Training Script
+============================================================
+Algorithm: qrcvar
+Environment: TradingEnv-v0
+Seeds: [1]
+Total timesteps: 12000
+Risk measure: CVaR
+Alpha: 0.2
+============================================================
+
+Running with seed 1...
+Command: C:\Users\18048\.gemini\antigravity\scratch\qrsrm-group21\.venv\Scripts\python.exe qrcvar.py --env-id TradingEnv-v0 --total-timesteps 12000 --learning-rate 0.00025 --gamma 0.99 --n-quantiles 50 --buffer-size 10000 --batch-size 256 --start-e 1.0 --end-e 0.01 --exploration-fraction 0.5 --dir C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrcvar\seed1 --seed 1 --save-model --cuda False --alpha 0.2
+✓ Seed 1 completed successfully
+
+============================================================
+Training Summary
+============================================================
+Successful runs: 1/1
+Output directory: C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrcvar\seed1
+============================================================

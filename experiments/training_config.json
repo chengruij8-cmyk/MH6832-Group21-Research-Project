@@ -1,0 +1,178 @@
+{
+  "project": "MH6832 Group 21 Research Project — Part 3 (Wang Zhenyu)",
+  "issues": [
+    "Issue #4 (Dec 13): Upstream QRSRM setup, license/SHA verification, code & RNG/inventory audit, isolated environment, smoke tests",
+    "Issue #5 (Dec 15): 3 models x 3 seeds x 500k steps normal-regime training, checkpoint manifest & loader, baseline metrics & actual training plots, Part 3 slides & report"
+  ],
+  "protocol": {
+    "title": "Proposed protocol v2 — 13 December 2026",
+    "upstream_protocol_url": "https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/financial-research/research/experiment_protocol_v2.md",
+    "local_protocol_path": "research/experiment_protocol_v2.md"
+  },
+  "upstream": {
+    "repository_url": "https://github.com/MehrdadMoghimi/QRSRM",
+    "pinned_sha": "ed267453bc326f0ff79f4a530480ffc6232906ba",
+    "declared_license": "MIT License (declared in upstream README.md line 316 with CleanRL MIT header lineage; standalone LICENSE file omitted in upstream commit tree)",
+    "vendored_dir": "upstream/QRSRM",
+    "upstream_modified": false
+  },
+  "environment": {
+    "env_id": "TradingEnv-v0",
+    "training_regime": "normal_only_sigma_1",
+    "params": {
+      "kappa": 2,
+      "sigma": 1,
+      "theta": 1,
+      "phi": 0.005,
+      "psi": 0.5,
+      "T": 1,
+      "Ndt": 10,
+      "Nda": 21,
+      "max_q": 5,
+      "max_u": 2,
+      "random_reset": false
+    },
+    "derived": {
+      "dt": 0.1,
+      "ou_decay_exp_minus_kappa_dt": 0.8187307530779818,
+      "eta0_single_step_sd": 0.2870884639456199
+    },
+    "audit_notes": {
+      "inventory_bounds": "Observation space declares Box low/high [-5, 5] for inventory q_t, but TradingEnv.step() executes self._agent_inventory += action_value without clipping. Original dynamics preserved unmodified; violations (|q_t| > 5) are logged during evaluation.",
+      "global_rng": "TradingEnv.reset(seed) seeds self.np_random via super().reset(seed), but TradingEnv.step() calls global legacy np.random.normal() directly. During training, global np.random is shared with SB3 ReplayBuffer.sample(). During evaluation, pre-drawn (Z, U) arrays from independent PCG64(seed=42) guarantee identical Gaussian innovations and jump uniforms across models and scenarios.",
+      "dynamics_changed": false
+    }
+  },
+  "training": {
+    "target_budget_steps": 500000,
+    "actual_budget_steps": 500000,
+    "smoke_test_steps": 12000,
+    "train_seeds": [1, 2, 3],
+    "smoke_seeds": [1],
+    "common_hyperparameters": {
+      "total-timesteps": 500000,
+      "learning-rate": 0.00025,
+      "gamma": 0.99,
+      "n-quantiles": 50,
+      "buffer-size": 10000,
+      "batch-size": 256,
+      "learning-starts": 10000,
+      "train-frequency": 10,
+      "target-network-frequency": 500,
+      "scheduler-frequency": 500,
+      "lr-scheduler-gamma": 0.999,
+      "start-e": 1.0,
+      "end-e": 0.01,
+      "exploration-fraction": 0.5,
+      "reward-normalizer": 1.0,
+      "extended-value": true
+    },
+    "hyperparameter_resolution_notes": {
+      "learning_rate": "Explicitly set to 2.5e-4 (Paper Table 6), overriding upstream train.py/script CLI default 3e-4.",
+      "gamma": "Explicitly set to 0.99 (Paper Appendix J.2 & Table 6), overriding individual script CLI default 1.0.",
+      "network_architecture": "Upstream QNetwork uses 4 hidden layers x 64 SiLU neurons across qrdqn.py, qrcvar.py, and qrsrm.py (differs from Paper Appendix K text 'three hidden layers, each with 128 neurons'); preserved unmodified."
+    }
+  },
+  "models": {
+    "qrdqn": {
+      "algorithm": "qrdqn",
+      "display_name": "QR-DQN",
+      "script": "qrdqn.py",
+      "state_components": ["P_t", "q_t", "t"],
+      "state_dim": 3,
+      "risk_objective": "E[G] (risk-neutral expectation)",
+      "risk_parameters": {
+        "risk_measure": "Expectation"
+      },
+      "cli_extra_args": [],
+      "checkpoint_filename": "qrdqn.cleanrl_model",
+      "auxiliary_filename": null,
+      "outer_update_frequency": null
+    },
+    "qrcvar": {
+      "algorithm": "qrcvar",
+      "display_name": "QR-CVaR(0.2)",
+      "script": "qrcvar.py",
+      "state_components": ["P_t", "q_t", "t", "b_t"],
+      "state_dim": 4,
+      "risk_objective": "Static CVaR_0.20(G)",
+      "risk_parameters": {
+        "risk_measure": "CVaR",
+        "alpha": 0.2,
+        "b_grid_min": -10.0,
+        "b_grid_max": 10.0,
+        "b_grid_points": 4001,
+        "b_frequency": 500
+      },
+      "cli_extra_args": ["--alpha", "0.2"],
+      "checkpoint_filename": "qrcvar.cleanrl_model",
+      "auxiliary_filename": "b_0_df.pkl",
+      "outer_update_frequency": 500
+    },
+    "qrsrm": {
+      "algorithm": "qrsrm",
+      "display_name": "QR-SRM(0.5*CVaR0.2+0.5*Mean)",
+      "script": "qrsrm.py",
+      "state_components": ["P_t", "q_t", "t", "s_t", "c_t"],
+      "state_dim": 5,
+      "risk_objective": "Static WSCVaR: 0.5*CVaR_0.20(G) + 0.5*E[G]",
+      "risk_parameters": {
+        "risk_measure": "WSCVaR",
+        "alphas": [0.2, 1.0],
+        "weights": [0.5, 0.5],
+        "h_frequency": 500
+      },
+      "cli_extra_args": ["--risk-measure", "WSCVaR", "--alphas", "0.2,1.0", "--weights", "0.5,0.5"],
+      "checkpoint_filename": "qrsrm.cleanrl_model",
+      "auxiliary_filename": "theta_0_df.pkl",
+      "outer_update_frequency": 500
+    }
+  },
+  "evaluation": {
+    "eval_seed": 42,
+    "episodes_per_cell": 10000,
+    "smoke_episodes_per_cell": 500,
+    "freeze_checkpoints_and_aux": true,
+    "primary_scenarios": {
+      "normal": {
+        "sigma": 1.0,
+        "jump_prob": 0.0,
+        "jump_eta0_mult": 0.0,
+        "description": "In-distribution baseline OU sigma=1.0"
+      },
+      "high_vol": {
+        "sigma": 2.0,
+        "jump_prob": 0.0,
+        "jump_eta0_mult": 0.0,
+        "description": "High volatility OU sigma=2.0 (2x innovation scale)"
+      },
+      "jump": {
+        "sigma": 1.0,
+        "jump_prob": 0.05,
+        "jump_eta0_mult": -3.0,
+        "description": "Independent Bernoulli(0.05) per step subtracting 3*eta0 (-0.861265); P(>=1 jump in 10 steps)=40.13%"
+      }
+    },
+    "optional_sensitivity_scenarios": {
+      "jump_p01": {
+        "sigma": 1.0,
+        "jump_prob": 0.01,
+        "jump_eta0_mult": -3.0,
+        "description": "Sensitivity jump p=0.01 per step subtracting 3*eta0; P(>=1 jump in 10 steps)=9.56%"
+      },
+      "jump_p02": {
+        "sigma": 1.0,
+        "jump_prob": 0.02,
+        "jump_eta0_mult": -3.0,
+        "description": "Sensitivity jump p=0.02 per step subtracting 3*eta0; P(>=1 jump in 10 steps)=18.29%"
+      }
+    },
+    "paper_table2_reference_only": {
+      "note": "Original paper Table 2 reference values (note: paper WSCVaR_2 uses alphas=[0.1,0.6,1.0], weights=[0.2,0.3,0.5], whereas paper WSCVaR_3 uses our 50/50 alphas=[0.2,1.0], weights=[0.5,0.5]).",
+      "qrdqn": {"mean": "1.40+-0.09", "cvar_0.20": "-1.76+-0.27"},
+      "qrcvar_0.2": {"mean": "0.64+-0.06", "cvar_0.20": "-0.27+-0.03"},
+      "qrsrm_wscvar2_original": {"mean": "1.06+-0.11", "cvar_0.20": "-0.57+-0.14"},
+      "qrsrm_wscvar3_50_50_paper_table2": {"mean": "1.11+-0.08", "cvar_0.20": "-0.68+-0.19"}
+    }
+  }
+}

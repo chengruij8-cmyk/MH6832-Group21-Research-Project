@@ -1,0 +1,10 @@
+algorithm,seed,steps,checkpoint_path,config_path,log_path,status
+qrdqn,1,500000,checkpoints/main/qrdqn/seed1/TradingEnv-v0__qrdqn__1__1797222687__50/qrdqn.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrdqn_seed1.log,completed
+qrdqn,2,500000,checkpoints/main/qrdqn/seed2/TradingEnv-v0__qrdqn__2__1797222687__50/qrdqn.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrdqn_seed2.log,completed
+qrdqn,3,500000,checkpoints/main/qrdqn/seed3/TradingEnv-v0__qrdqn__3__1797222688__50/qrdqn.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrdqn_seed3.log,completed
+qrcvar,1,500000,checkpoints/main/qrcvar/seed1/TradingEnv-v0__qrcvar__1__1797222688__50__0.2/qrcvar.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrcvar_seed1.log,completed
+qrcvar,2,500000,checkpoints/main/qrcvar/seed2/TradingEnv-v0__qrcvar__2__1797222687__50__0.2/qrcvar.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrcvar_seed2.log,completed
+qrcvar,3,500000,checkpoints/main/qrcvar/seed3/TradingEnv-v0__qrcvar__3__1797222687__50__0.2/qrcvar.cleanrl_model,experiments/training_config.json,experiments/logs/main/qrcvar_seed3.log,completed
+qrsrm,1,500000,"checkpoints/main/qrsrm/seed1/TradingEnv-v0__qrsrm__1__1797222687__50__1.0__WSCVaR__0.2,1.0__0.5,0.5/qrsrm.cleanrl_model",experiments/training_config.json,experiments/logs/main/qrsrm_seed1.log,completed
+qrsrm,2,500000,"checkpoints/main/qrsrm/seed2/TradingEnv-v0__qrsrm__2__1797222687__50__1.0__WSCVaR__0.2,1.0__0.5,0.5/qrsrm.cleanrl_model",experiments/training_config.json,experiments/logs/main/qrsrm_seed2.log,completed
+qrsrm,3,500000,"checkpoints/main/qrsrm/seed3/TradingEnv-v0__qrsrm__3__1797222687__50__1.0__WSCVaR__0.2,1.0__0.5,0.5/qrsrm.cleanrl_model",experiments/training_config.json,experiments/logs/main/qrsrm_seed3.log,completed

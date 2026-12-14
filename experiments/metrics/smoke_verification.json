@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-12-14T12:27:39",
+  "smoke_steps": 12000,
+  "smoke_seed": 1,
+  "all_algorithms_passed": true,
+  "hyperparameter_assertions": {
+    "gamma": 0.99,
+    "n_quantiles": 50,
+    "learning_rate": 0.00025,
+    "batch_size": 256
+  },
+  "qrsrm_fast_runner_equivalence": {
+    "upstream_wall_sec": 71.45,
+    "fast_runner_wall_sec": 43.5,
+    "max_abs_weight_diff": 0.0,
+    "max_abs_theta0_diff": 0.0,
+    "bit_exact": true
+  },
+  "checkpoint_loader_summaries": {
+    "qrdqn": {
+      "algorithm": "qrdqn",
+      "run_dir": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrdqn\\seed1\\TradingEnv-v0__qrdqn__1__1797222400__50",
+      "checkpoint_path": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrdqn\\seed1\\TradingEnv-v0__qrdqn__1__1797222400__50\\qrdqn.cleanrl_model",
+      "auxiliary_path": null,
+      "env_id": "TradingEnv-v0",
+      "seed": 1,
+      "total_timesteps": 12000,
+      "gamma": 0.99,
+      "n_quantiles": 50,
+      "learning_rate": 0.00025,
+      "batch_size": 256
+    },
+    "qrcvar": {
+      "algorithm": "qrcvar",
+      "run_dir": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrcvar\\seed1\\TradingEnv-v0__qrcvar__1__1797222400__50__0.2",
+      "checkpoint_path": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrcvar\\seed1\\TradingEnv-v0__qrcvar__1__1797222400__50__0.2\\qrcvar.cleanrl_model",
+      "auxiliary_path": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrcvar\\seed1\\TradingEnv-v0__qrcvar__1__1797222400__50__0.2\\b_0_df.pkl",
+      "env_id": "TradingEnv-v0",
+      "seed": 1,
+      "total_timesteps": 12000,
+      "gamma": 0.99,
+      "n_quantiles": 50,
+      "learning_rate": 0.00025,
+      "batch_size": 256,
+      "alpha": 0.2,
+      "b_0_final": -0.004999999999999005,
+      "b_0_updates": 3
+    },
+    "qrsrm": {
+      "algorithm": "qrsrm",
+      "run_dir": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrsrm\\seed1\\TradingEnv-v0__qrsrm__1__1797222399__50__1.0__WSCVaR__0.2,1.0__0.5,0.5",
+      "checkpoint_path": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrsrm\\seed1\\TradingEnv-v0__qrsrm__1__1797222399__50__1.0__WSCVaR__0.2,1.0__0.5,0.5\\qrsrm.cleanrl_model",
+      "auxiliary_path": "C:\\Users\\18048\\.gemini\\antigravity\\scratch\\MH6832-Group21-Part3-Wang\\checkpoints\\smoke\\qrsrm\\seed1\\TradingEnv-v0__qrsrm__1__1797222399__50__1.0__WSCVaR__0.2,1.0__0.5,0.5\\theta_0_df.pkl",
+      "env_id": "TradingEnv-v0",
+      "seed": 1,
+      "total_timesteps": 12000,
+      "gamma": 0.99,
+      "n_quantiles": 50,
+      "learning_rate": 0.00025,
+      "batch_size": 256,
+      "risk_measure": "WSCVaR",
+      "alphas": "0.2,1.0",
+      "weights": "0.5,0.5",
+      "theta_0_updates": 3,
+      "theta_0_min": -0.9224302768707275,
+      "theta_0_median": 0.3450673818588257,
+      "theta_0_max": 1.6272671222686768,
+      "mu_nonzero_indices": [
+        10,
+        50
+      ],
+      "mu_nonzero_values": [
+        2.4999999627470975,
+        0.5
+      ]
+    }
+  }
+}

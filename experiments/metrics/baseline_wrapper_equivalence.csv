@@ -1,0 +1,10 @@
+mode,algorithm,seed,scenario,checked_episodes,max_abs_diff_G_vs_upstream_env
+main,qrdqn,1,normal,200,3.552713678800501e-15
+main,qrdqn,2,normal,200,3.1086244689504387e-15
+main,qrdqn,3,normal,200,2.664535259100376e-15
+main,qrcvar,1,normal,200,2.4424906541753444e-15
+main,qrcvar,2,normal,200,1.1102230246251563e-15
+main,qrcvar,3,normal,200,2.220446049250313e-15
+main,qrsrm,1,normal,200,2.664535259100376e-15
+main,qrsrm,2,normal,200,1.7763568394002505e-15
+main,qrsrm,3,normal,200,2.664535259100376e-15
