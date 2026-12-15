@@ -247,6 +247,8 @@ def main():
     ap.add_argument("--episodes", type=int, default=None)
     ap.add_argument("--check-steps", type=int, default=200)
     ap.add_argument("--run-upstream-cli", action="store_true", help="Also run unmodified upstream evaluate.py on normal regime")
+    ap.add_argument("--primary-only", action="store_true", help="Evaluate only normal, high_vol, and jump; exclude optional sensitivity scenarios")
+    ap.add_argument("--raw-output", type=Path, default=None, help="Output CSV for episode-level discounted rewards")
     args = ap.parse_args()
 
     torch.set_num_threads(4)
@@ -269,7 +271,7 @@ def main():
     eval_cache_dir.mkdir(parents=True, exist_ok=True)
 
     Z, U = draw_crn_innovations(n_ep, ndt, eval_seed)
-    all_scenarios = {**ev_cfg["primary_scenarios"], **ev_cfg["optional_sensitivity_scenarios"]}
+    all_scenarios = ev_cfg["primary_scenarios"] if args.primary_only else {**ev_cfg["primary_scenarios"], **ev_cfg["optional_sensitivity_scenarios"]}
 
     scenario_paths: Dict[str, np.ndarray] = {}
     path_audit_rows = []
@@ -309,11 +311,23 @@ def main():
     equiv_rows = []
     normal_returns_store = {}
 
+    raw_rows = []
+
     for r in runs:
         ckpt = load_checkpoint(ROOT / r["run_dir"])
         for sc_name, P in scenario_paths.items():
             roll = rollout_frozen_agent(ckpt, P, env_params)
             cm = compute_cell_metrics(roll, max_q=max_q)
+            raw_rows.extend(
+                {
+                    "model": r["algorithm"],
+                    "train_seed": int(r["seed"]),
+                    "scenario": sc_name,
+                    "episode_id": episode_id,
+                    "discounted_reward": float(discounted_reward),
+                }
+                for episode_id, discounted_reward in enumerate(roll["G"])
+            )
             row = {
                 "mode": args.mode,
                 "smoke_test": args.mode != "main",
@@ -420,6 +434,17 @@ def main():
     df_summary[df_summary["scenario"] == "normal"].to_csv(
         metrics_dir / f"{prefix}baseline_normal_summary.csv", index=False
     )
+
+    raw_output = args.raw_output
+    if raw_output is None:
+        raw_output = ROOT / "results" / f"{prefix}part4_raw_episode.csv"
+    raw_output.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(raw_rows, columns=["model", "train_seed", "scenario", "episode_id", "discounted_reward"]).to_csv(raw_output, index=False)
+
+    if args.mode == "main":
+        top_results = ROOT.parent / "results"
+        top_results.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(raw_rows, columns=["model", "train_seed", "scenario", "episode_id", "discounted_reward"]).to_csv(top_results / "part4_raw_episode.csv", index=False)
 
     if args.run_upstream_cli:
         up_csv = metrics_dir / f"{prefix}baseline_upstream_eval.csv"
