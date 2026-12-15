@@ -1,0 +1,5 @@
+# Part 2 final handoff checklist
+Baseline source now available on main: experiments/metrics/baseline_normal_summary.csv. Full protocol_v2_summary.csv not found on main at review. Do not infer stress results.
+Wang: provide nine actual checkpoint binaries and six auxiliary files (three b_0 and three theta_0), confirm frozen parameters, path layout and training config. Yu: use existing src/run_evaluation.py, export primary 27 seed rows and nine scenario/model summary rows; retain raw episode rewards and path hashes. Evaluator uses high_vol, personal analyzer uses high_volatility; normalize explicitly. Confirm seed 42, 10000 episodes, sigma 1/2, jump p=.05 and magnitude 3 eta0. Report inventory violations and discounted reward versus undiscounted P&L.
+Yin: align static SRM terminology and paper Table 2 spectrum distinction.
+Jiang: compare absolute stress metrics and within-seed deltas, report mean and sample SD across three seeds; do not claim significance or causal attribution. Slides 4–6 focus on design, leave final results to Yu. Report baseline evidence and limitations now, stress conclusions only after data arrives.

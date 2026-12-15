@@ -13,3 +13,11 @@ Compare QR-DQN, QR-CVaR and QR-SRM in normal and stressed mean-reversion trading
 - [Presentation](presentation/OUTLINE.md) · [Report](report/OUTLINE.md)
 
 Presentation: Dec 19, 2026. Report: Dec 23, 23:59 SGT.
+
+## Start here — team execution
+- [Master execution guide](MASTER_GUIDE.md)
+- [Yin: Part 1 starter](https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/paper-review/research/PART1_START_HERE.md)
+- [Jiang: Part 2 status](https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/financial-research/research/PART2_STATUS.md)
+- [Wang: Part 3 starter](https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/model-implementation/src/PART3_START_HERE.md)
+- [Yu: Part 4 starter](https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/stress-testing/experiments/PART4_START_HERE.md)
+- [Shared experiment protocol](https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project/blob/financial-research/research/experiment_protocol_v2.md)

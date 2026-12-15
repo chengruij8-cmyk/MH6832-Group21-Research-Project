@@ -1,0 +1,4 @@
+\subsection{Financial design and preference sensitivity}
+We evaluate frozen policies in normal, doubled-volatility and negative-jump environments. The exact OU transition is
+\[P_{t+1}=1+e^{-0.2}(P_t-1)+\eta Z_t-3\eta_0 B_t,\quad \eta=\sigma\sqrt{(1-e^{-0.4})/4}.\]
+The jump probability is .05 per step and the jump scenario also shifts the conditional mean. Three algorithms, three seeds and three scenarios yield 27 reported cells of 10,000 episodes each. QR-SRM leads on average common score in all scenarios (.3031, .4060, .4294), while QR-CVaR has the best absolute CVaR20. For fixed policies, the strict SRM advantage interval across all three seeds is $(.3016,.5810)$ in normal conditions and $(.2422,.5742)$ in high volatility; no common interval exists under jumps. These are descriptive preference comparisons, not confidence intervals or retraining. Raw episode and checkpoint verification remain pending.

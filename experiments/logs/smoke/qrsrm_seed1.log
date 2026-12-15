@@ -1,0 +1,7 @@
+# Mode: smoke | Algorithm: qrsrm | Seed: 1 | Steps: 12000
+# Start: 2026-12-14T12:26:27
+# Working Directory: C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\upstream\QRSRM
+# Command: C:\Users\18048\.gemini\antigravity\scratch\qrsrm-group21\.venv\Scripts\python.exe C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\src\qrsrm_fast_runner.py --env-id TradingEnv-v0 --total-timesteps 12000 --learning-rate 0.00025 --gamma 0.99 --n-quantiles 50 --buffer-size 10000 --batch-size 256 --start-e 1.0 --end-e 0.01 --exploration-fraction 0.5 --dir C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrsrm\seed1 --save-model --seed 1 --cuda False --risk-measure WSCVaR --alphas 0.2,1.0 --weights 0.5,0.5
+
+Training:   0%|          | 0/12000 [00:00<?, ?it/s]Training: 100%|██████████| 12000/12000 [00:24<00:00, 490.92it/s]
+model saved to C:\Users\18048\.gemini\antigravity\scratch\MH6832-Group21-Part3-Wang\checkpoints\smoke\qrsrm\seed1/TradingEnv-v0__qrsrm__1__1797222399__50__1.0__WSCVaR__0.2,1.0__0.5,0.5/qrsrm.cleanrl_model
