@@ -1,0 +1,2 @@
+# V5 integration
+Slides 4–6 retain research design, OU stress and common evaluation. Backup only: preference intervals normal (30.16%,58.10%), high vol (24.22%,57.42%), jump none. At 50% wins 3/3,3/3,2/3. Do not count backup in 3-minute talk. Source: pinned summary snapshot. Generate figures: python research/plot_preference.py research/data/part4_summary_snapshot.csv. PPTX delivered separately. Raw episode and checkpoint verification pending.
