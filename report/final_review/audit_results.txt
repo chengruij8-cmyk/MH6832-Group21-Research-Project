@@ -1,0 +1,12 @@
+Normal QR-DQN 1.5772 -1.4031 -3.3270 0.0870 18.81%
+Normal QR-CVaR 0.7210 -0.3279 -1.5173 0.1966 10.30%
+Normal QR-SRM 1.3548 -0.7487 -2.3261 0.3031 13.99%
+Normal: (0.301617, 0.580968), wins 3/3; nonempty
+High volatility QR-DQN 3.2807 -3.3620 -7.5643 -0.0406 20.28%
+High volatility QR-CVaR 0.9695 -1.2001 -4.3733 -0.1153 12.08%
+High volatility QR-SRM 3.1011 -2.2891 -6.0160 0.4060 16.53%
+High volatility: (0.242235, 0.574223), wins 3/3; nonempty
+Negative jump QR-DQN 1.9799 -1.5408 -3.7836 0.2195 18.24%
+Negative jump QR-CVaR 0.8185 -0.2870 -1.5919 0.2658 9.37%
+Negative jump QR-SRM 1.7033 -0.8444 -2.6987 0.4294 13.69%
+Negative jump: (0.804876, 0.451968), wins 2/3; EMPTY

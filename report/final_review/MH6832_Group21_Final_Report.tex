@@ -1,0 +1,149 @@
+% Compile with pdfLaTeX (twice for citations) or latexmk -pdf.
+% Replace the bracketed fields and each \prompt{...} with your own text.
+% Limit: five pages including figures and tables. References are extra.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=.95in,bottom=.95in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\prompt}[1]{\textit{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  Nanyang Technological University, Trimester 1 2026\par
+  \medskip
+  {\Large\bfseries Beyond CVaR: Evaluating the Robustness of Spectral Risk-Sensitive Reinforcement Learning under Market Stress}\par
+  Group 21 \enspace---\enspace Yin Ruijun, Jiang Chengrui, Wang Zhenyu, Yu Qing
+\end{center}
+
+\textbf{Selected paper}\quad Beyond CVaR: Leveraging Static Spectral Risk Measures for Enhanced Decision-Making in Distributional Reinforcement Learning~\cite{selected-paper}
+
+
+
+\section{Introduction and research questions}
+
+Expected reward alone can conceal severe trading losses. Moghimi and Ku \cite{selected-paper} extend distributional reinforcement learning (DRL) to flexible static spectral risk measures (SRMs). Their financial experiments motivate three questions: (RQ1) Do policies trained in a normal market retain relative performance under stress? (RQ2) How do risk-neutral and risk-sensitive policies trade expected reward against tail protection? (RQ3) For which evaluation risk preferences does QR-SRM consistently beat both baselines? Our extension combines a frozen-policy distribution-shift experiment with a seed-wise mathematical characterization of preference sensitivity; we do not propose a new learning algorithm.
+
+
+\section{Paper contributions and limitations}
+
+The paper addresses the misalignment between an episode-level risk objective and applying the same risk measure at each decision step. Distributional RL estimates the full return distribution rather than only its mean. For reward $G$ with quantile function $F_G^{-1}$, a static SRM is
+
+
+\[\operatorname{SRM}_{\omega}(G)=\int_0^1 F_G^{-1}(u)\omega(u)\,du,\qquad \omega\geq0,\quad \int_0^1\omega(u)\,du=1.\]
+
+A non-increasing spectrum $\omega$ emphasizes lower returns. The mean has uniform weight, while $\operatorname{CVaR}_{\alpha}$ averages the lowest $\alpha$ fraction. The paper's QR-SRM represents a broader class of static risk preferences, including mixtures of CVaRs. It augments the state with accumulated discounted rewards and the current discount factor. With an auxiliary concave function fixed, an inner quantile-based distributional Bellman procedure learns a policy and return distribution; an outer update derives the auxiliary function from the estimated initial-state return distribution. Its decomposition of coherent risk also interprets changing conditional risk preferences. Under the paper's assumptions, the inner optimization has an error bound and the outer objective is bounded and non-decreasing; these results do not guarantee a globally optimal general SRM policy.
+
+
+The original option-exercise, mean-reversion trading, and Windy Lunar Lander experiments show how risk objectives affect decisions. However, the trading environments are simulated with fixed dynamics, and the value-based implementation uses discrete actions. A policy optimized for one transition law need not remain effective when that law changes, even with a theoretically appropriate risk measure. We investigate this empirical limitation by holding learned policies fixed and modifying price innovations.
+
+
+\section{Experimental design and implementation}
+
+We retain the paper's mean-reverting trading simulator and the public QRSRM implementation \cite{upstream,groupcode}. The Ornstein--Uhlenbeck (OU) process has speed $\kappa=2$, level $\theta=1$, and step $\Delta t=0.1$. For ten trading steps, the exact discretization with an added jump is
+
+
+\[P_{t+1}=1+e^{-0.2}(P_t-1)+\eta Z_t-3\eta_0 B_t,\qquad \eta=\sigma\sqrt{\frac{1-e^{-0.4}}4}.\]
+
+Here $Z_t\sim N(0,1)$ and $\eta_0=0.2871$ is the normal-market innovation scale. Normal and high-volatility regimes have $B_t=0$, with $\sigma=1$ and $2$, respectively. The negative-jump regime retains $\sigma=1$ and draws independent $B_t\sim\mathrm{Bernoulli}(0.05)$, subtracting approximately $0.8613$ if a jump occurs (40.13\% probability of at least one in ten steps). This is a stylized downside shock, not a calibrated real-market model, and changes both conditional mean and distribution. Actions are 21 discrete trades from $-2$ to $2$. Trading cashflows, transaction cost coefficient $0.005$, and terminal inventory penalty coefficient $0.5$ are unchanged.
+
+
+We compare QR-DQN (expected reward), QR-CVaR (static lower-tail $\operatorname{CVaR}_{0.20}$), and QR-SRM (equal-weight mean and $\operatorname{CVaR}_{0.20}$, matching the paper's WSCVaR$_3$). Each uses 50 quantile midpoints and is trained on the normal regime for 500,000 steps per seed, seeds 1--3 (nine runs; 4.5 million steps). The learning rate is $2.5\times10^{-4}$ and $\gamma=0.99$; the public code's four 64-unit SiLU layers are retained, rather than the paper appendix's reported three 128-unit layers. The repository documents the configuration and checkpoint manifest. The runs completed with reported plateauing training indicators, not a proof of convergence.
+
+
+For evaluation, the nine policies and their static-risk auxiliary parameters are kept fixed in all three regimes (no retraining or test-time tuning). The reported protocol uses shared Gaussian innovations and jump uniforms, evaluation seed 42, and 10,000 simulated episodes per cell: 27 cells and 270,000 evaluations. We compare the same discounted reward $G=\sum_{t=0}^{9}\gamma^t r_t$ using mean, lower-tail CVaR at 20\% and 5\%, and loss probability $\Pr(G<0)$. Higher reward-based CVaR is better. The common score $J(0.5)=0.5\mathbb{E}[G]+0.5\operatorname{CVaR}_{0.20}(G)$ matches SRM's training objective, so it cannot alone establish preference-independent superiority. Values are simulated discounted reward units, not investment-return percentages.
+
+
+\section{Empirical results under market stress}
+
+Table~\ref{tab:results} reports three-seed averages recomputed from the 27-cell summary \cite{results}. The normal-market ranking agrees qualitatively with the original paper's Table 2 (matching WSCVaR$_3$), although our numerical levels are not identical. QR-DQN has the highest expected reward and worst tail risk; QR-CVaR has the strongest absolute downside protection and smallest mean reward. QR-SRM is intermediate on these metrics and ranks first by average equal-weight score in every scenario.
+
+
+\begin{table}[!htbp]
+\centering
+\caption{Three-seed means. Each model--seed--scenario cell contains 10,000 episodes. Loss is the probability of negative discounted reward, in percent; Score is $J(0.5)$.}
+\label{tab:results}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Market & Model & Mean & CVaR20 & CVaR5 & Score & Loss (\%) \\
+\midrule
+Normal & QR-DQN & 1.5772 & -1.4031 & -3.3270 & 0.0870 & 18.81 \\
+Normal & QR-CVaR & 0.7210 & -0.3279 & -1.5173 & 0.1966 & 10.30 \\
+Normal & QR-SRM & 1.3548 & -0.7487 & -2.3261 & 0.3031 & 13.99 \\
+\midrule
+High-vol. & QR-DQN & 3.2807 & -3.3620 & -7.5643 & -0.0406 & 20.28 \\
+High-vol. & QR-CVaR & 0.9695 & -1.2001 & -4.3733 & -0.1153 & 12.08 \\
+High-vol. & QR-SRM & 3.1011 & -2.2891 & -6.0160 & 0.4060 & 16.53 \\
+\midrule
+Jump & QR-DQN & 1.9799 & -1.5408 & -3.7836 & 0.2195 & 18.24 \\
+Jump & QR-CVaR & 0.8185 & -0.2870 & -1.5919 & 0.2658 & 9.37 \\
+Jump & QR-SRM & 1.7033 & -0.8444 & -2.6987 & 0.4294 & 13.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Doubling volatility raises all three means but worsens both tail measures and increases loss probabilities. For SRM, mean reward rises from $1.3548$ to $3.1011$, while CVaR$_{20}$ falls from $-0.7487$ to $-2.2891$. The equal-weight score improves to $0.4060$, whereas both baselines have negative scores. Larger mean-reversion deviations plausibly create trading opportunities alongside larger losses; these results do not identify a causal trading mechanism.
+
+
+Under negative jumps, SRM's average score is again highest ($0.4294$), with better absolute CVaR$_{20}$ than QR-DQN but worse than its own normal-regime tail outcome. The relative downside advantage does not imply absolute risk improvement. Across the three regimes SRM wins by $J(0.5)$ in 3/3, 3/3, and 2/3 training seeds, respectively. These descriptive results show a conditional compromise, not universal dominance or statistical significance.
+
+
+\section{Risk preference sensitivity}
+
+To answer RQ3, hold the learned policies fixed and vary only the evaluation weight $\lambda\in[0,1]$ on downside risk:
+
+
+\[J(\lambda)=(1-\lambda)\mathbb{E}[G]+\lambda\,\operatorname{CVaR}_{0.20}(G).\]
+
+For SRM versus a particular baseline within the same seed and regime, let $\Delta\mu$ be the difference in mean reward and $\Delta C$ the difference in CVaR$_{20}$. Then
+
+
+\[\Delta J(\lambda)=\Delta\mu+\lambda(\Delta C-\Delta\mu).\]
+
+Each strict inequality $\Delta J(\lambda)>0$ is linear. Intersecting the six inequalities (two baselines, three seeds) with $[0,1]$ gives $(0.3016,0.5810)$ under normal conditions and $(0.2422,0.5742)$ under high volatility; the intersection is empty under negative jumps (Figure~\ref{fig:intervals}). In jump seed 1, the inequalities against QR-DQN and QR-CVaR are, respectively,
+
+
+\[-0.6115+0.7597\lambda>0,\qquad 0.7574-1.6757\lambda>0.\]
+
+Using unrounded inputs, the first requires $\lambda>0.8049$ and the second $\lambda<0.4520$. They cannot both hold. This is a concrete explanation for why average-score leadership under jumps can coexist with failure of seed-wise dominance. The intervals are conditional on the trained policies and observed seed summaries, not confidence intervals or outcomes of retraining at other preferences.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth]{preference_intervals.pdf}
+\caption{Preference weights for which the fixed QR-SRM policy strictly outperforms both baselines in all three seeds within each scenario. Open endpoints exclude ties; the dashed line is the equal-weight score.}
+\label{fig:intervals}
+\end{figure}
+
+\section{Discussion and conclusion}
+
+Our results extend the paper's finding that flexible SRMs encode a risk--return compromise: their observed advantage survives moderate changes in risk preference and higher volatility, but is not uniform under jump stress. For RQ1, relative rankings persist in three-seed means while absolute tail performance can deteriorate. For RQ2, mean and tail protection favour different models. For RQ3, the strict intervals quantify precisely when the compromise holds in our sample. A fixed-policy score also favours the objective for which SRM was trained; assessing alternative weights reduces this circularity without implying those policies are optimal at each weight.
+
+
+Limitations include a synthetic ten-step environment, simplified costs, uncalibrated jumps, three training seeds, and a declared inventory bound $|q_t|\leq5$ that the upstream simulator does not enforce. The team reports a matched-path and checkpoint-freeze protocol; we verified the published 27-cell summaries and preference calculations, but independent replay of checkpoint binaries and raw episode paths remains unverified. The stress dataset is used consistently for cross-regime comparisons; the separate baseline audit has a minor QR-DQN seed-3 normal mean discrepancy (1.5508118 versus 1.5506818). The difference does not change the reported rankings. Future work should use hard inventory constraints, more training seeds, empirically calibrated shocks and historical data, and compare frozen with adaptive policies. The findings support conditional model comparison, not a claim of real-world trading superiority.
+
+
+\clearpage
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{selected-paper} M. Moghimi and H. Ku. \emph{Beyond CVaR: Leveraging Static Spectral Risk Measures for Enhanced Decision-Making in Distributional Reinforcement Learning}. Proceedings of the 42nd International Conference on Machine Learning, PMLR 267, 2025. \url{https://proceedings.mlr.press/v267/moghimi25a.html}.
+
+\bibitem{upstream} M. Moghimi. \emph{QRSRM public implementation}. GitHub, commit \texttt{ed267453bc326f0ff79f4a530480ffc6232906ba}. \url{https://github.com/MehrdadMoghimi/QRSRM}.
+
+\bibitem{groupcode} Group 21. \emph{Research code, training configuration and experiment protocol}. GitHub, main commit \texttt{43cd77c7975878205060b295beedaf0100273a2a}. \url{https://github.com/chengruij8-cmyk/MH6832-Group21-Research-Project}.
+
+\bibitem{results} Group 21. \emph{Per-seed stress evaluation summary (27 cells)}. See \texttt{results/part4\_per\_seed\_summary.csv} at the commit in \cite{groupcode}.
+
+\end{thebibliography}
+
+\end{document}
